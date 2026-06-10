@@ -1,0 +1,301 @@
+/* --- Variables de Diseño --- */
+:root {
+    --bg-color: #121414; /* Gris verdoso militar muy oscuro */
+    --text-color: #d1d5db;
+    --accent-color: #ffcc00; /* Amarillo de advertencia / Estática */
+    --font-titles: 'Oswald', sans-serif;
+    --font-body: 'Courier Prime', monospace;
+}
+
+/* --- Estilos Generales y Fondo Texturizado --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    /* Fondo con textura de ruido digital sutil */
+    background-image: radial-gradient(rgba(255, 204, 0, 0.03) 1px, transparent 0),
+                      linear-gradient(rgba(18, 20, 20, 0.95), rgba(10, 11, 11, 0.98));
+    background-size: 4px 4px, 100% 100%;
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Efecto de líneas de escaneo (Scanlines) sobre toda la pantalla */
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 999;
+    pointer-events: none; /* Permite hacer clic a través de la capa */
+}
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: 90px auto;
+}
+
+h2 {
+    font-family: var(--font-titles);
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.3);
+}
+
+h3 {
+    font-family: var(--font-titles);
+    font-size: 1.4rem;
+    color: var(--accent-color);
+    margin: 35px 0 15px 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* --- Hero Section --- */
+#hero {
+    height: 100vh;
+    background: linear-gradient(rgba(18,20,20,0.6), rgba(18,20,20,1)), url('../assets/img/fondo-hero.jpeg'); /* Reemplazar por fondo de estática después */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 204, 0, 0.1);
+}
+
+#hero h1 {
+    font-family: var(--font-titles);
+    font-size: 5rem;
+    letter-spacing: 10px;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+    transition: transform 0.05s ease;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #a3a3a3;
+    margin-top: 15px;
+}
+
+/* --- Video Responsivo --- */
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 204, 0, 0.2);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+}
+
+/* --- Galerías Dinámicas Flex/Grid --- */
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Ajuste específico para que las 8 hojas de modelo queden estéticas */
+.modelo-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.galeria-item {
+    background: #181a1a;
+    border: 1px solid #2a2d2d;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.galeria-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.2);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(100%) contrast(110%);
+    transition: filter 0.3s ease;
+}
+
+.galeria-item:hover img {
+    filter: grayscale(0%) contrast(100%);
+}
+
+.galeria-item p {
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 8px;
+    color: #888;
+}
+
+/* --- Ficha Técnica --- */
+.tabla-tecnica {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-tecnica td {
+    padding: 14px;
+    border-bottom: 1px solid #2a2d2d;
+}
+
+.tabla-tecnica td:first-child {
+    color: var(--accent-color);
+    width: 30%;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #0b0c0c;
+    padding: 60px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 204, 0, 0.1);
+}
+
+.autores ul {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.autores li {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.logos-institucionales {
+    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* --- LOGOS INSTITUCIONALES (COLORES ORIGINALES) --- */
+.logo {
+    height: 65px; /* Mantiene el tamaño estético */
+    
+    /* CAMBIO CLAVE: Quitamos los filtros raros para que se vean sus colores reales. */
+    filter: none; 
+    
+    /* Le dejamos una ligera opacidad por defecto para que se integre al fondo texturizado */
+    opacity: 0.8; 
+    transition: opacity 0.3s ease;
+}
+
+/* Al pasar el mouse por encima, brillan al 100% */
+.logo:hover {
+    opacity: 1;
+}
+
+.copy {
+    font-size: 0.8rem;
+    color: #555;
+}
+
+/* ========================================================
+   CSS CORREGIDO DEL LIGHTBOX (IMÁGENES GRANDES)
+   ======================================================== */
+
+/* 1. Contenedor de fondo: CORREGIDO para que flote sobre la pantalla actual */
+#lightbox {
+    display: none; /* Oculto por defecto, se activa con JS */
+    
+    /* CAMBIO CLAVE: position fixed fija el elemento a la ventana del navegador, */
+    /* no al final de la página. Así aparece justo frente a tus ojos. */
+    position: fixed; 
+    
+    z-index: 2000; /* Asegúrate de que esté por encima de las scanlines y todo lo demás */
+    left: 0;
+    top: 0;
+    width: 100vw;  /* Usa todo el ancho de la ventana visible */
+    height: 100vh; /* Usa todo el alto de la ventana visible */
+    
+    background-color: rgba(10, 12, 12, 0.97); /* Fondo oscuro translúcido casi opaco */
+    
+    /* Centrado perfecto del contenido (imagen y texto) */
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* 2. Imagen grande: CORREGIDO para reducir su tamaño máximo */
+#lightbox-img {
+    /* CAMBIO CLAVE: Reducimos el tamaño máximo para que no ocupe casi toda la pantalla */
+    max-width: 70%;  /* Antes estaba en 85%. Ajústalo aquí si la quieres aún más pequeña (ej. 60%) */
+    max-height: 65vh; /* Antes estaba en 75vh. Reducimos la altura máxima permitida. */
+    
+    border: 2px solid var(--accent-color); /* Mantiene el borde amarillo de advertencia */
+    box-shadow: 0 0 40px rgba(255, 204, 0, 0.25);
+    object-fit: contain; /* Asegura que la imagen no se deforme ni se corte */
+    
+    animation: aparecerLightbox 0.3s ease-out; /* Efecto suave de entrada */
+}
+
+/* 3. Texto descriptivo (abajo de la imagen grande) */
+#lightbox-texto {
+    color: #fff;
+    font-family: var(--font-body);
+    margin-top: 20px;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.6);
+}
+
+/* 4. Botón de cerrar (X) */
+#lightbox-cerrar {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: var(--accent-color);
+    font-size: 3.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 2001; /* Por encima de la imagen flotante */
+}
+
+#lightbox-cerrar:hover {
+    color: #fff;
+    transform: scale(1.1) rotate(90deg); /* Efecto visual al pasar el mouse */
+}
+
+/* Clase que activa el JS para mostrarlo (IMPORTANTE mantener esto) */
+#lightbox.lightbox-visible {
+    display: flex !important;
+}
+
+/* Animación de entrada suave */
+@keyframes aparecerLightbox {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Estilo extra: le dice al usuario que las fotos de la galería son clickeables */
+.galeria-item img {
+    cursor: pointer;
+}
